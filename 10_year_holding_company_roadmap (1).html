@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10-Year Holding Company Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b2e;
+  --navy-light: #132340;
+  --gold: #c9a84c;
+  --gold-light: #e8c96c;
+  --cyan: #4cb8c9;
+  --text: #e8e4da;
+  --text-muted: #8a8678;
+  --text-dim: #4e4c48;
+  --border: rgba(201,168,76,0.18);
+  --card-bg: rgba(255,255,255,0.04);
+  --card-border: rgba(255,255,255,0.08);
+  --p0: #4cb8c9;
+  --p1: #5cb87a;
+  --p2: #c9a84c;
+  --p3: #9b7ee8;
+  --p4: #e87c7c;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(201,168,76,0.08) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 100% 90%,rgba(76,184,201,0.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:3.5rem 1.5rem 5rem}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:4rem;animation:fadeUp .8s ease both}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:1.75rem}
+.eyebrow::before,.eyebrow::after{content:'';display:block;width:36px;height:1px;background:var(--gold);opacity:.45}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:700;line-height:1.15;color:#f4efe2;margin-bottom:1.1rem}
+h1 em{color:var(--gold);font-style:normal}
+.header-sub{font-size:15px;color:var(--text-muted);font-weight:300;line-height:1.85;max-width:520px;margin:0 auto}
+
+/* NAV */
+.phase-nav{display:flex;gap:6px;margin-bottom:2.5rem;background:rgba(255,255,255,0.03);border:1px solid var(--card-border);border-radius:14px;padding:6px;animation:fadeUp .8s .1s ease both}
+.nav-btn{flex:1;border:none;cursor:pointer;border-radius:10px;padding:13px 8px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;line-height:1.55;text-align:center;color:var(--text-muted);background:transparent;transition:all .3s ease}
+.nav-btn span{font-size:10px;font-weight:400;opacity:.7;display:block}
+.nav-btn.active{color:#0d1b2e;box-shadow:0 4px 22px rgba(0,0,0,.4)}
+.nav-btn:not(.active):hover{color:var(--text);background:rgba(255,255,255,.05)}
+
+/* PHASES */
+.phase{display:none;animation:fadeUp .4s ease both}
+.phase.active{display:block}
+
+/* HERO */
+.phase-hero{border-radius:18px;padding:2.25rem 2.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.phase-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.06) 0%,transparent 55%);pointer-events:none}
+.bignum{font-family:'Playfair Display',serif;font-size:110px;font-weight:700;position:absolute;right:1.75rem;top:50%;transform:translateY(-50%);opacity:.055;line-height:1;color:#fff;pointer-events:none;user-select:none}
+.phase-tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.75;margin-bottom:.7rem;display:block}
+.phase-hero h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:600;line-height:1.22;color:#f4efe2;margin-bottom:.9rem}
+.phase-hero p{font-size:14px;opacity:.78;line-height:1.8;max-width:580px;font-weight:300}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+.metric{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:1.1rem 1.25rem;transition:border-color .25s}
+.metric:hover{border-color:rgba(201,168,76,.3)}
+.metric-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:7px}
+.metric-val{font-size:1.2rem;font-weight:600;font-family:'Playfair Display',serif;line-height:1.2}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+
+/* CARDS */
+.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:1.35rem 1.5rem;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(201,168,76,.25);transform:translateY(-2px)}
+.card-title{font-size:13px;font-weight:600;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.item{font-size:13px;color:#bab6ac;margin-bottom:10px;padding-left:18px;position:relative;line-height:1.7;font-weight:300}
+.item::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.45}
+
+/* MILESTONES */
+.milestones{margin-bottom:1.5rem}
+.ms{display:flex;gap:0;align-items:stretch;transition:transform .2s}
+.ms:hover{transform:translateX(5px)}
+.ms-left{display:flex;flex-direction:column;align-items:center;width:48px;flex-shrink:0}
+.ms-circle{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;font-family:'Playfair Display',serif;border:1.5px solid;position:relative;z-index:1;margin-top:4px}
+.ms-line{width:1.5px;flex:1;margin:6px 0;background:linear-gradient(to bottom,rgba(255,255,255,.12),transparent);min-height:18px}
+.ms:last-child .ms-line{display:none}
+.ms-body{padding:4px 0 26px 16px;flex:1}
+.ms-label{font-size:13.5px;font-weight:600;margin-bottom:5px;color:#f2ede2;line-height:1.35}
+.ms-text{font-size:13px;color:var(--text-muted);line-height:1.75;font-weight:300}
+
+/* VERT CARDS */
+.vert-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:10px;padding:13px 15px;transition:border-color .2s}
+.vert-card:hover{border-color:rgba(201,168,76,.3)}
+.vert-name{font-size:12.5px;font-weight:600;margin-bottom:9px}
+.pill{display:inline-block;padding:3px 11px;border-radius:20px;font-size:10.5px;font-weight:600}
+
+/* INSIGHT */
+.insight{background:rgba(201,168,76,.065);border:1px solid rgba(201,168,76,.2);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:1.35rem 1.6rem;margin-top:1.5rem}
+.insight-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:9px}
+.insight-text{font-size:13.5px;color:#ccc8bc;line-height:1.8;font-style:italic;font-weight:300}
+
+/* FOOTER */
+.footer{text-align:center;margin-top:4.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.footer-text{font-size:11px;color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:#1a3058;border-radius:3px}
+
+@media(max-width:640px){
+  .phase-nav{flex-wrap:wrap}
+  .nav-btn{flex:calc(50% - 3px)}
+  .metrics,.g2,.g3{grid-template-columns:1fr}
+  .phase-hero{padding:1.6rem}
+  .bignum{display:none}
+  .wrap{padding:2rem 1rem 4rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="header">
+  <div class="eyebrow">Business Roadmap</div>
+  <h1>10-Year Path to<br><em>Building a Conglomerate</em></h1>
+  <p class="header-sub">A phased strategy for building a Somali holding company — from legal foundation to full multi-vertical conglomerate — modeled on how Hormuud and Dahabshiil built their empires.</p>
+</div>
+
+<div class="phase-nav" id="nav">
+  <button class="nav-btn active" onclick="show(0)" id="btn0" style="background:#4cb8c9;color:#0d1b2e;box-shadow:0 4px 22px #4cb8c944">Foundation<span>Year 0–1</span></button>
+  <button class="nav-btn" onclick="show(1)" id="btn1">Anchor<span>Year 1–3</span></button>
+  <button class="nav-btn" onclick="show(2)" id="btn2">Expand<span>Year 3–5</span></button>
+  <button class="nav-btn" onclick="show(3)" id="btn3">Scale<span>Year 5–7</span></button>
+  <button class="nav-btn" onclick="show(4)" id="btn4">Conglomerate<span>Year 7–10</span></button>
+</div>
+
+<!-- PHASE 0 -->
+<div class="phase active" id="p0">
+  <div class="phase-hero" style="background:linear-gradient(135deg,rgba(76,184,201,.14),rgba(76,184,201,.03))">
+    <div class="bignum">1</div>
+    <span class="phase-tag" style="color:var(--p0)">Phase 1 · Year 0–1</span>
+    <h2>Build the Legal Foundation</h2>
+    <p>Register the holding company. Get the structure right before you build anything on top of it. This is the equivalent of Dahabshiil's founder setting up his first trading network — everything that follows depends on getting this right.</p>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="metric-lbl">Est. startup cost</div><div class="metric-val" style="color:var(--p0)">$5K – $20K</div></div>
+    <div class="metric"><div class="metric-lbl">Remote feasibility</div><div class="metric-val" style="color:#5cb87a">High — Yes</div></div>
+    <div class="metric"><div class="metric-lbl">Priority level</div><div class="metric-val" style="color:var(--gold)">Critical first</div></div>
+  </div>
+  <div class="milestones">
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p0);border-color:var(--p0);background:rgba(76,184,201,.1)">1</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Register the holding company in Somalia</div><div class="ms-text">Register through ebusiness.gov.so — the Ministry of Commerce online portal. No minimum capital, no local shareholder required. You own 100%. Corporate tax is 30% for revenue above $30K/yr. Annual license renewal is 50% of the original registration fee.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p0);border-color:var(--p0);background:rgba(76,184,201,.1)">2</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Hire a local lawyer and coordinator in Mogadishu</div><div class="ms-text">This is your most important hire. One trusted person on the ground handles government relationships, local banking, and daily coordination. Without this, everything stalls. This single hire unlocks more progress than anything else in Phase 1.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p0);border-color:var(--p0);background:rgba(76,184,201,.1)">3</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Open a local Somali bank account</div><div class="ms-text">Use Premier Bank, Salaam Somali Bank, or Amal Bank — all offer digital banking. Required for company registration and signals legitimacy to local businesses and government from day one.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p0);border-color:var(--p0);background:rgba(76,184,201,.1)">4</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Join the Chamber of Commerce</div><div class="ms-text">Not mandatory but standard practice. Gives instant credibility, networking, and access to government tender announcements. Worth the annual fee from day one.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p0);border-color:var(--p0);background:rgba(76,184,201,.1)">5</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Set up your US-side entity</div><div class="ms-text">Register a US LLC that owns or partners with the Somali holding company. Protects your US assets, makes it easier to receive diaspora investment, and allows clean invoicing to international clients without currency friction.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p0);border-color:var(--p0);background:rgba(76,184,201,.1)">6</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Build your brand presence</div><div class="ms-text">Logo, website, LinkedIn for the holding company. You are the diaspora founder — that story is an asset. Start posting about building in Somalia. Investors and partners will find you before you approach them.</div></div>
+    </div>
+  </div>
+  <div class="insight">
+    <div class="insight-lbl">Dahabshiil Parallel</div>
+    <div class="insight-text">Mohamed Said Duale started with a small trading operation importing goods — not a remittance company. He started as a man who understood how to move value between places. Your holding company registration is your "small trading operation." Everything else is built on this foundation.</div>
+  </div>
+</div>
+
+<!-- PHASE 1 -->
+<div class="phase" id="p1">
+  <div class="phase-hero" style="background:linear-gradient(135deg,rgba(92,184,122,.14),rgba(92,184,122,.03))">
+    <div class="bignum">2</div>
+    <span class="phase-tag" style="color:var(--p1)">Phase 2 · Year 1–3</span>
+    <h2>Find and Dominate Your Anchor Vertical</h2>
+    <p>Pick ONE business and go deep. Staffing/HR or Software Systems are your best options — lowest cost, highest remote feasibility, real market demand today. Make it profitable before touching anything else.</p>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="metric-lbl">Revenue target</div><div class="metric-val" style="color:var(--p1)">$50K – $200K</div></div>
+    <div class="metric"><div class="metric-lbl">Local headcount</div><div class="metric-val" style="color:var(--p1)">2–5 people</div></div>
+    <div class="metric"><div class="metric-lbl">Key milestone</div><div class="metric-val" style="color:var(--gold)">Break-even</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title" style="color:var(--p1)">Option A — Staffing & HR (recommended)</div>
+      <div class="item">Build a vetted talent database of Mogadishu professionals — engineers, admin, finance, security</div>
+      <div class="item">Target NGOs, construction firms, embassies, and international companies entering Somalia</div>
+      <div class="item">Charge 15–20% of first-year salary as placement fee — global standard</div>
+      <div class="item">Run remotely with 1 local coordinator doing on-the-ground candidate vetting</div>
+      <div class="item">Simple model, cash flows quickly, no product to build before earning</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--cyan)">Option B — Software Systems (tech-aligned)</div>
+      <div class="item">Build simple business tools — HR systems, inventory management, payroll for local SMEs</div>
+      <div class="item">Target Mogadishu businesses currently running on WhatsApp and paper ledgers</div>
+      <div class="item">Integrate EVC Plus payments from day one — this is how you build stickiness</div>
+      <div class="item">SaaS model — monthly recurring revenue compounds faster than one-time sales</div>
+      <div class="item">Your cybersecurity background differentiates every product from local competitors</div>
+    </div>
+  </div>
+  <div class="milestones">
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p1);border-color:var(--p1);background:rgba(92,184,122,.1)">A</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Sign your first 3 paying clients</div><div class="ms-text">These don't need to be large. Three clients paying $500–$2,000/month proves the model and gives you a track record to show future investors and partners. Speed over perfection here.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p1);border-color:var(--p1);background:rgba(92,184,122,.1)">B</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Build your first local team</div><div class="ms-text">2–3 people in Mogadishu: coordinator, salesperson, and one operations hire. Pay market rate — your reputation as a fair employer spreads fast in a connected market like Mogadishu.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p1);border-color:var(--p1);background:rgba(92,184,122,.1)">C</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Reach break-even on the anchor vertical</div><div class="ms-text">Not "huge profit" — just covering costs. Break-even proves the model is real and gives you confidence and capital to reinvest. This is the inflection point everything else follows from.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p1);border-color:var(--p1);background:rgba(92,184,122,.1)">D</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Make your first trip to Mogadishu</div><div class="ms-text">At some point in Year 1–2, you need to show up in person. Meet clients, government contacts, and your local team face-to-face. Trust in Somalia is built in person. One trip changes everything.</div></div>
+    </div>
+  </div>
+  <div class="insight">
+    <div class="insight-lbl">Hormuud Parallel</div>
+    <div class="insight-text">Hormuud launched in 2002 with 16 telecom sites and one mission — connect Mogadishu. They didn't touch mobile money until 2009, seven years later. Your anchor vertical is your "16 telecom sites." Go deep before you go wide.</div>
+  </div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="phase" id="p2">
+  <div class="phase-hero" style="background:linear-gradient(135deg,rgba(201,168,76,.14),rgba(201,168,76,.03))">
+    <div class="bignum">3</div>
+    <span class="phase-tag" style="color:var(--p2)">Phase 3 · Year 3–5</span>
+    <h2>Add Your Second and Third Vertical</h2>
+    <p>Your anchor is profitable and running semi-autonomously. Now you activate adjacent opportunities — real estate and security — using the reputation and cash flow you've built. This is where the holding company structure starts paying off.</p>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="metric-lbl">Revenue target</div><div class="metric-val" style="color:var(--p2)">$300K – $1M</div></div>
+    <div class="metric"><div class="metric-lbl">Active verticals</div><div class="metric-val" style="color:var(--p2)">2–3</div></div>
+    <div class="metric"><div class="metric-lbl">Key milestone</div><div class="metric-val" style="color:var(--gold)">First property</div></div>
+  </div>
+  <div class="g3">
+    <div class="vert-card"><div class="vert-name">Staffing or Software</div><span class="pill" style="background:rgba(92,184,122,.14);color:#5cb87a">Profitable — running</span></div>
+    <div class="vert-card"><div class="vert-name">Real Estate</div><span class="pill" style="background:rgba(201,168,76,.14);color:var(--gold)">Activating now</span></div>
+    <div class="vert-card"><div class="vert-name">Security</div><span class="pill" style="background:rgba(201,168,76,.14);color:var(--gold)">Activating now</span></div>
+    <div class="vert-card"><div class="vert-name">AI Applications</div><span class="pill" style="background:rgba(76,184,201,.12);color:var(--cyan)">Research phase</span></div>
+    <div class="vert-card"><div class="vert-name">Private Equity</div><span class="pill" style="background:rgba(76,184,201,.12);color:var(--cyan)">Planning phase</span></div>
+    <div class="vert-card"><div class="vert-name">Holding Company</div><span class="pill" style="background:rgba(92,184,122,.14);color:#5cb87a">Active umbrella</span></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title" style="color:var(--gold)">Real Estate Strategy (Year 3–5)</div>
+      <div class="item">Start as a brokerage — connect diaspora buyers with Mogadishu properties. Earn 3–5% commission with zero capital needed</div>
+      <div class="item">Use brokerage profits to acquire your first property near the New Mogadishu Airport SEZ — the highest-growth zone in Somalia right now</div>
+      <div class="item">Partner with a licensed local lawyer for all title verification. Fraudulent titles are common — never skip this</div>
+      <div class="item">Target expatriate and NGO housing — highest rents, most reliable tenants, hardest for locals to compete with</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--p4)">Security Strategy (Year 3–5)</div>
+      <div class="item">Don't start from scratch — partner with or acquire an existing licensed firm rather than building one from zero</div>
+      <div class="item">Serve your own real estate portfolio first — this gives the security arm its first client immediately</div>
+      <div class="item">Expand to NGO, construction site, and corporate clients using your existing business relationships</div>
+      <div class="item">Your staffing vertical feeds vetted personnel directly into your security firm — a built-in talent pipeline</div>
+    </div>
+  </div>
+  <div class="insight">
+    <div class="insight-lbl">Dahabshiil Parallel</div>
+    <div class="insight-text">Dahabshiil's second major move after remittances was acquiring Somtel in 2008 — 38 years into the business. You're doing this in Year 3–5. You're moving faster because the market and infrastructure are more developed than they were in Dahabshiil's early days.</div>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="phase" id="p3">
+  <div class="phase-hero" style="background:linear-gradient(135deg,rgba(155,126,232,.14),rgba(155,126,232,.03))">
+    <div class="bignum">4</div>
+    <span class="phase-tag" style="color:var(--p3)">Phase 4 · Year 5–7</span>
+    <h2>Scale, Systematize, and Raise Capital</h2>
+    <p>You now have 3+ operating businesses. The goal shifts from building to systematizing — putting the right management in place so each vertical runs without you being in every decision.</p>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="metric-lbl">Revenue target</div><div class="metric-val" style="color:var(--p3)">$1M – $5M</div></div>
+    <div class="metric"><div class="metric-lbl">Active verticals</div><div class="metric-val" style="color:var(--p3)">4–5</div></div>
+    <div class="metric"><div class="metric-lbl">Key milestone</div><div class="metric-val" style="color:var(--gold)">Outside investors</div></div>
+  </div>
+  <div class="milestones">
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p3);border-color:var(--p3);background:rgba(155,126,232,.1)">1</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Hire a General Manager in Mogadishu</div><div class="ms-text">This is the hire that unlocks everything. A trusted, capable GM on the ground means you stop being the bottleneck. Dahabshiil's founder handed day-to-day operations to his son Abdirashid. You need the equivalent — someone you trust completely with the full operation.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p3);border-color:var(--p3);background:rgba(155,126,232,.1)">2</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Open your first private equity deal</div><div class="ms-text">Use your track record to bring in diaspora investors into one subsidiary — offer equity in real estate or staffing, not the holding company itself. This is how you raise capital without giving up control of everything.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p3);border-color:var(--p3);background:rgba(155,126,232,.1)">3</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Launch your AI applications vertical</div><div class="ms-text">By Year 5, Somalia's digital infrastructure will be mature enough for early AI adoption. Start internally: AI-powered HR screening for staffing, predictive property valuations for real estate, security analytics. Build and prove it internally, then sell it to others.</div></div>
+    </div>
+    <div class="ms">
+      <div class="ms-left"><div class="ms-circle" style="color:var(--p3);border-color:var(--p3);background:rgba(155,126,232,.1)">4</div><div class="ms-line"></div></div>
+      <div class="ms-body"><div class="ms-label">Get audited financial statements</div><div class="ms-text">This is what separates serious companies from informal ones in Somalia. Audited accounts open doors to bank financing, government contracts, and international partnerships — the same thing that made Hormuud credible enough to earn ISO certification in 2020.</div></div>
+    </div>
+  </div>
+  <div class="insight">
+    <div class="insight-lbl">Hormuud Parallel</div>
+    <div class="insight-text">By Year 9, Hormuud launched EVC Plus — the product that made them irreplaceable. Everything before that was groundwork. Your AI applications vertical in Year 5–7 could be your EVC Plus moment: the thing that makes your group genuinely hard to displace.</div>
+  </div>
+</div>
+
+<!-- PHASE 4 -->
+<div class="phase" id="p4">
+  <div class="phase-hero" style="background:linear-gradient(135deg,rgba(232,124,124,.14),rgba(232,124,124,.03))">
+    <div class="bignum">5</div>
+    <span class="phase-tag" style="color:var(--p4)">Phase 5 · Year 7–10</span>
+    <h2>Become the Conglomerate</h2>
+    <p>All six verticals are active. The holding company has its own brand recognition in Somalia. You're no longer building — you're allocating capital, acquiring, and compounding.</p>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="metric-lbl">Revenue target</div><div class="metric-val" style="color:var(--p4)">$5M – $20M+</div></div>
+    <div class="metric"><div class="metric-lbl">Active verticals</div><div class="metric-val" style="color:var(--p4)">6+</div></div>
+    <div class="metric"><div class="metric-lbl">Position</div><div class="metric-val" style="color:var(--gold)">Market leader</div></div>
+  </div>
+  <div class="g3">
+    <div class="vert-card"><div class="vert-name">Staffing / HR</div><span class="pill" style="background:rgba(92,184,122,.14);color:#5cb87a">Market leader</span></div>
+    <div class="vert-card"><div class="vert-name">Software Systems</div><span class="pill" style="background:rgba(92,184,122,.14);color:#5cb87a">Scaling regionally</span></div>
+    <div class="vert-card"><div class="vert-name">Real Estate</div><span class="pill" style="background:rgba(92,184,122,.14);color:#5cb87a">Multi-property portfolio</span></div>
+    <div class="vert-card"><div class="vert-name">Security</div><span class="pill" style="background:rgba(92,184,122,.14);color:#5cb87a">Gov + NGO contracts</span></div>
+    <div class="vert-card"><div class="vert-name">AI Applications</div><span class="pill" style="background:rgba(201,168,76,.14);color:var(--gold)">Growing fast</span></div>
+    <div class="vert-card"><div class="vert-name">Private Equity</div><span class="pill" style="background:rgba(92,184,122,.14);color:#5cb87a">Deploying capital</span></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title" style="color:var(--text)">What you look like at Year 10</div>
+      <div class="item">A recognized holding group with a Mogadishu HQ and US diaspora leadership at the top</div>
+      <div class="item">Somali businesses, NGOs, and foreign investors come to you first for staffing, real estate, and tech</div>
+      <div class="item">Your AI and software products are running inside other Somali companies, not just your own</div>
+      <div class="item">Your PE arm is deploying capital into other founders — you are now the investor people pitch to</div>
+      <div class="item">The Kulan Institute has fed hundreds of tech-trained Somalis into your companies and the broader market</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--gold)">Your unfair advantages — present from day one</div>
+      <div class="item">You speak Somali — no translator or cultural intermediary needed at any stage</div>
+      <div class="item">The Kulan Institute builds your credibility before the holding company earns its first dollar</div>
+      <div class="item">Your cybersecurity background makes your software and AI products more secure than any local competitor</div>
+      <div class="item">You understand the diaspora investor mindset because you are one — a fundraising edge no outsider can replicate</div>
+      <div class="item">You are starting now — while Somalia's infrastructure is being built, not after the market is already competitive</div>
+    </div>
+  </div>
+  <div class="insight">
+    <div class="insight-lbl">The Real Goal</div>
+    <div class="insight-text">Dahabshiil's founder Mohamed Said Duale said his mission was never just profit — it was to serve Somalis wherever they are. That mission kept the company intact through civil war, banking de-platforming, and five decades of instability. Your "why" needs to be just as strong as your "what." The Kulan Institute tells me yours already is.</div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-text">Waxtar Group · Mogadishu, Somalia · Built by the Diaspora, for Somalia</div>
+</div>
+
+</div>
+<script>
+const colors=['#4cb8c9','#5cb87a','#c9a84c','#9b7ee8','#e87c7c'];
+function show(n){
+  for(let i=0;i<5;i++){
+    const btn=document.getElementById('btn'+i);
+    const ph=document.getElementById('p'+i);
+    const on=i===n;
+    ph.classList.toggle('active',on);
+    btn.classList.toggle('active',on);
+    btn.style.background=on?colors[i]:'transparent';
+    btn.style.color=on?'#0d1b2e':'';
+    btn.style.boxShadow=on?`0 4px 22px ${colors[i]}44`:'';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
